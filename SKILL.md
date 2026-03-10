@@ -26,10 +26,22 @@ Build each slide as a custom-composed HTML scene instead of filling a fixed temp
 - If a page is too thin, expand it with semantic sub-points rather than decorative placeholders.
 - Rewrite page HTML when a page does not fit; do not only swap a template token.
 - Prefer informative visuals over decorative visuals.
+- Any external image must closely match the page/topic theme; do not use weakly related or generic filler imagery.
+- Any image figure must include at least a `CAPTION:` explaining what the image shows and why it is relevant.
+- Visuals must obey the current layout/container. Do not draw a default large diagram first and then squeeze it into a narrow rail or side column.
+- Do not reuse old-topic visual skeletons or labels across decks. Visual content must be regenerated from the current page topic.
+- If a visual is present, it should answer: why this visual on this page, instead of any other generic AI/RL picture?
+- If the visual cannot be made both on-topic and layout-appropriate, prefer no visual over a misleading or broken visual.
 
 ## Rich content forms
 
 ### 1. External image figure
+
+Image usage rules:
+- Only use an image when it is semantically tied to the page topic.
+- Do not add images just to fill space.
+- Always include at least `CAPTION:`; `SOURCE_LABEL:` and `SOURCE:` are strongly recommended for research decks.
+
 
 ```text
 IMG: https://...
@@ -41,6 +53,12 @@ IMG_BG: light
 ```
 
 ### 2. Native SVG schematic
+
+Schematic rules:
+- The schematic must be specific to the current page topic; do not reuse an older topic's center label, node names, or conceptual frame.
+- The schematic form must match the available layout space. Wide canvases can use horizontal flows; narrow side rails should use stacked mini-steps or compact vertical structures.
+- Node text must fit the target container; shorten labels or change the visual form instead of allowing clipping.
+- Every schematic should still be explainable in-page; if needed, add `CAPTION:` to state what the visual is showing and why this structure helps the page.
 
 ```text
 VISUAL: flow
